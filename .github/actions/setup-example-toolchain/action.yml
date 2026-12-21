@@ -14,19 +14,19 @@ runs:
   steps:
     # Node.js is always needed: npm-based examples and the Solo CLI (npx @hashgraph/solo).
     - name: Use Node.js [24]
-      uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
       with:
         node-version: 24
 
     - name: Install Foundry
       if: inputs.toolchain == 'foundry'
-      uses: step-security/foundry-toolchain@dd5624465228cd300f5431ab9f181efc4cec0a95 # v1.9.1
+      uses: step-security/foundry-toolchain@c3934a1bf53dee3a9f80573e6b9581e9422319be # v1.9.2
       with:
         version: stable
 
     - name: Install Go
       if: inputs.toolchain == 'go'
-      uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
+      uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
       with:
         go-version-file: ${{ inputs.path }}/go.mod
         cache-dependency-path: ${{ inputs.path }}/go.sum
